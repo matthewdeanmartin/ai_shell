@@ -190,6 +190,7 @@ dev = [
     "pydoctest==0.2.1",
     "metametameta>=0.1.5",
     "keepachangelog-manager-fork>=6.11.1",
+    "jiggle-version>=2.1.0",
     "mkdocs>=1.6.0",
     "python-dotenv>=1.0.0",
     "types-jsonschema",

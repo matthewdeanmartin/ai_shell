@@ -45,6 +45,7 @@ dev = [
     { name = "codespell" },
     { name = "interrogate" },
     { name = "isort" },
+    { name = "jiggle-version" },
     { name = "keepachangelog-manager-fork" },
     { name = "mdformat" },
     { name = "metametameta" },
@@ -96,6 +97,7 @@ dev = [
     { name = "codespell", specifier = ">=2.4.1" },
     { name = "interrogate", specifier = ">=1.7.0" },
     { name = "isort", specifier = ">=6.0.0" },
+    { name = "jiggle-version", specifier = ">=2.1.0" },
     { name = "keepachangelog-manager-fork", specifier = ">=6.11.1" },
     { name = "mdformat", specifier = ">=1.0.0" },
     { name = "metametameta", specifier = ">=0.1.5" },
@@ -776,6 +778,22 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/7b/6f/357efd7602486741aa73ffc0617fb310a29b588ed0fd69c2399acbb85b0c/jeepney-0.9.0.tar.gz", hash = "sha256:cf0e9e845622b81e4a28df94c40345400256ec608d0e55bb8a3feaa9163f5732", size = 106758, upload-time = "2025-02-27T18:51:01.684Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b2/a3/e137168c9c44d18eff0376253da9f1e9234d0239e0ee230d2fee6cea8e55/jeepney-0.9.0-py3-none-any.whl", hash = "sha256:97e5714520c16fc0a45695e5365a2e11b81ea79bba796e26f9f1d178cb182683", size = 49010, upload-time = "2025-02-27T18:51:00.104Z" },
+]
+
+[[package]]
+name = "jiggle-version"
+version = "2.2.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "packaging" },
+    { name = "pathspec" },
+    { name = "requests" },
+    { name = "rich-argparse" },
+    { name = "tomlkit" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e7/2a/e51c392d4d7879355986d433be5419060d9596e761a0cd7b5a39697e197a/jiggle_version-2.2.2.tar.gz", hash = "sha256:dd9564b5935624f6f8058792e2dc6b5696641fa2c67c0a9315b93fa96f65a867", size = 323964, upload-time = "2026-11-15T01:24:37.847Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f1/ce/08a20339956ad8d119b4f7b78f5188a78d65ed32cf263ba71d8a39d25ea7/jiggle_version-2.2.2-py3-none-any.whl", hash = "sha256:0b32b048cf29470e689cf43c77c93decdb6c814418eca27492eb25743e56a83d", size = 34605, upload-time = "2026-11-15T01:24:36.503Z" },
 ]
 
 [[package]]

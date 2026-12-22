@@ -20,5 +20,4 @@ __dependencies__ = [
     "toml>=0.10.2",
     "jinja2>=3.1.2",
     "pyyaml>=6.0.1",
-    "orjson>=3.9.10",
 ]

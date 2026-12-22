@@ -35,7 +35,6 @@ dependencies = [
     "toml>=0.10.2",
     "jinja2>=3.1.2",
     "pyyaml>=6.0.1",
-    "orjson>=3.9.10",
 ]
 
 [project.optional-dependencies]
@@ -190,7 +189,7 @@ dev = [
     "interrogate>=1.7.0",
     "pydoctest==0.2.1",
     "metametameta>=0.1.5",
-    "keepachangelog-manager-fork[jiggle]>=6.1.1",
+    "keepachangelog-manager-fork>=6.11.1",
     "mkdocs>=1.6.0",
     "python-dotenv>=1.0.0",
     "types-jsonschema",

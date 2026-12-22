@@ -13,7 +13,7 @@ import traceback
 from collections.abc import Callable
 from typing import Any
 
-import orjson as json
+import json
 
 from ai_shell.import_plugins import convert_to_toolkit, handle_tool
 from ai_shell.utils import medias
@@ -132,7 +132,7 @@ class ToolKitBase:
             result = result.decode("utf-8")
 
         try:
-            return json.dumps(result, default=loosy_goosy_default_encoder).decode("utf-8")
+            return json.dumps(result, default=loosy_goosy_default_encoder, ensure_ascii=False)
         except TypeError as type_error:
             logger.error(f"Error encoding result for {name}: {type_error}")
             logger.error(f"Result that json can't handle: {result}")

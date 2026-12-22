@@ -4,14 +4,15 @@ Tools for handling AI's peculiar way of making json
 
 import dataclasses
 import datetime
+import enum
 import http
 import json as slowjson
 import logging
 import sys
 import types
+import uuid
 from typing import Any
 
-import orjson
 import untruncate_json
 
 logger = logging.getLogger(__name__)
@@ -29,11 +30,15 @@ def loosy_goosy_default_encoder(o: Any) -> Any:
     #     return list(o)
     if isinstance(o, types.GeneratorType):
         return list(o)
-    # if dataclasses.is_dataclass(o):
-    #     return dataclasses.asdict(o)
-    # if isinstance(o, datetime.datetime):
-    #     return o.isoformat()
-    raise TypeError("orjson can't handle this.")
+    if dataclasses.is_dataclass(o) and not isinstance(o, type):
+        return dataclasses.asdict(o)
+    if isinstance(o, (datetime.date, datetime.time)):
+        return o.isoformat()
+    if isinstance(o, enum.Enum):
+        return o.value
+    if isinstance(o, uuid.UUID):
+        return str(o)
+    raise TypeError(f"Object of type {type(o).__name__} is not JSON serializable")
 
 
 class LoosyGoosyEncoderForSlowJson(slowjson.JSONEncoder):
@@ -64,9 +69,9 @@ def try_everything(args_text: str) -> Any:
         # looking for infinite loop
         loop_count += 1
         try:
-            arguments = orjson.loads(args_text)
+            arguments = slowjson.loads(args_text)
             return arguments
-        except orjson.JSONDecodeError as error:
+        except slowjson.JSONDecodeError as error:
             logger.error(error)
             if not attempted:
                 # first fall back
@@ -76,11 +81,9 @@ def try_everything(args_text: str) -> Any:
                 args_text = args_text.replace("\\", "\\\\")
                 attempted.add("double escape")
             elif "Expecting property name enclosed in double quotes" in error.msg:
-                # json library (slow one)
                 args_text = args_text.replace("'", '"')
                 attempted.add("single to double quotes")
-            elif "unexpected character" in error.msg and "'" in args_text:
-                # orjson
+            elif "Expecting value" in error.msg and "'" in args_text:
                 args_text = args_text.replace("'", '"')
                 attempted.add("single to double quotes")
             current_error = error

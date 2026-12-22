@@ -1,7 +1,7 @@
 ---
 name: Create Draft Release
 
-concurrency: changelog
+concurrency: draft-release
 
 on:
   push:
@@ -38,4 +38,4 @@ jobs:
       - name: Create draft release
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: uv run changelogmanager github-release --repository ${{ github.repository }}
+        run: uv run changelogmanager github-release --repository ${{ github.repository }} --pending-only

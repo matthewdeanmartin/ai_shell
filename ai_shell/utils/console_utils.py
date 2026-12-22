@@ -2,9 +2,10 @@
 Utility code for testing app via console.
 """
 
+import json
 from typing import Any
 
-import orjson
+from ai_shell.utils.json_utils import loosy_goosy_default_encoder
 
 
 def pretty_console(result: Any) -> None:
@@ -16,5 +17,5 @@ def pretty_console(result: Any) -> None:
     if isinstance(result, str):
         print(result)
     else:
-        print(orjson.dumps(result, option=orjson.OPT_INDENT_2).decode())
+        print(json.dumps(result, default=loosy_goosy_default_encoder, indent=2, ensure_ascii=False))
         # json.dump(result, sys.stdout, indent=4, cls=LoosyGoosyEncoderForSlowJson)

@@ -114,8 +114,7 @@ class ToolKitBase:
                     logger.warning(f"Blank result from {name}. Why? {arguments}")
             except (FatalToolException, FatalConfigurationError):
                 raise
-            # pylint: disable=broad-exception-caught
-            except Exception as exception:
+            except Exception as exception:  # pylint: disable=broad-exception-caught
                 logger.error(exception)
                 traceback.print_exc()
                 self.tool_usage_stats[name]["failure"] += 1

@@ -193,7 +193,7 @@ download=next(step for step in publish_steps if step.get('uses','').startswith('
 assert upload['with']['name']==download['with']['name']=='packages'; \
 assert upload['with']['path']==download['with']['path']=='dist/'; \
 print('Artifact handoff OK:', upload['uses'], '->', download['uses'])"
-	@$(UV) tool run --from zizmor zizmor --no-progress --no-exit-codes .
+	@$(UV) tool run --from zizmor zizmor --no-progress .
 
 gha-pin:
 	@echo "Pinning GitHub Actions to current SHAs"
